@@ -1,0 +1,6 @@
+const fs = require('node:fs')
+fs.mkdirSync('dist', {recursive:true})
+for (const file of ['index.html','games.js','arcade.css','art.js']) fs.copyFileSync(file, 'dist/'+file)
+const game = Buffer.concat([0,1,2,3].map(i=>fs.readFileSync('voltrun-'+i+'.part')))
+if (game.length !== 66595504) throw Error('Incomplete VoltRun data')
+fs.writeFileSync('dist/VoltRun.html',game)
